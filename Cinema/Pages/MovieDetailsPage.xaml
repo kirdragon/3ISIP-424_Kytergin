@@ -52,6 +52,31 @@
                 <TextBlock Text="{Binding Description}"
                        FontSize="16"
                        TextWrapping="Wrap"/>
+                <TextBlock Text="Сеансы"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Margin="0,25,0,10"/>
+
+                <ItemsControl ItemsSource="{Binding Sessions}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White"
+                                Padding="12"
+                                Margin="0,5"
+                                CornerRadius="8">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding DateTime}"
+                                       FontSize="16"
+                                       FontWeight="Bold"/>
+
+                                    <TextBlock Text="{Binding Hall}"/>
+                                    <TextBlock Text="{Binding HallRating}"/>
+                                    <TextBlock Text="{Binding Price}"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
             </StackPanel>
         </Grid>
 

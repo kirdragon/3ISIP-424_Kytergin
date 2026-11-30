@@ -1,4 +1,5 @@
 ﻿using Cinema.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
@@ -26,7 +27,13 @@ namespace Cinema.Pages
                     AgeRating = "3+",
                     Genre = "Фантастика, драма",
                     Description = "Команда исследователей отправляется на поиски нового дома для человечества.",
-                    ImagePath = "/Images/faggot.jpg"
+                    ImagePath = "/Images/faggot.jpg",
+                    Sessions = new List<Session>
+                    {
+                        new Session { DateTime = new DateTime(2026, 12, 1, 14, 30, 0), Hall = "Зал №1", HallRating = 9.2, Price = 450 },
+                        new Session { DateTime = new DateTime(2026, 12, 1, 18, 30, 0), Hall = "Зал №2", HallRating = 9.7, Price = 550 },
+                        new Session { DateTime = new DateTime(2026, 12, 2, 16, 00, 0), Hall = "Зал №1", HallRating = 9.2, Price = 450 }
+                    }
                 },
                 new Movie
                 {
@@ -35,7 +42,13 @@ namespace Cinema.Pages
                     AgeRating = "0+",
                     Genre = "Драма",
                     Description = "История о дружбе и взрослении.",
-                    ImagePath = "/Images/green_elephant.jpg"
+                    ImagePath = "/Images/green_elephant.jpg",
+                    Sessions = new List<Session>
+                    {
+                        new Session { DateTime = new DateTime(2026, 12, 1, 12, 00, 0), Hall = "Зал №3", HallRating = 8.5, Price = 350 },
+                        new Session { DateTime = new DateTime(2026, 12, 1, 20, 00, 0), Hall = "Зал №2", HallRating = 9.7, Price = 500 },
+                        new Session { DateTime = new DateTime(2026, 12, 3, 17, 30, 0), Hall = "Зал №4", HallRating = 8.9, Price = 400 }
+                    }
                 },
                 new Movie
                 {
@@ -44,7 +57,13 @@ namespace Cinema.Pages
                     AgeRating = "0+",
                     Genre = "Боевик",
                     Description = "В одной стране случился застой, и срочно понадобилась движуха.",
-                    ImagePath = "/Images/dvijyha.jpg"
+                    ImagePath = "/Images/dvijyha.jpg",
+                    Sessions = new List<Session>
+                    {
+                        new Session { DateTime = new DateTime(2026, 12, 1, 15, 00, 0), Hall = "Зал №1", HallRating = 9.2, Price = 400 },
+                        new Session { DateTime = new DateTime(2026, 12, 2, 19, 00, 0), Hall = "Зал №3", HallRating = 8.5, Price = 450 },
+                        new Session { DateTime = new DateTime(2026, 12, 3, 21, 00, 0), Hall = "Зал №2", HallRating = 9.7, Price = 500 }
+                    }
                 },
                 new Movie
                 {
@@ -53,7 +72,13 @@ namespace Cinema.Pages
                     AgeRating = "3+",
                     Genre = "Комедия",
                     Description = "Один не очень молодой человек ищет преключений с юными героями на неком сайте знакомств и делится с ними своим очень большим секретом",
-                    ImagePath = "/Images/juri.jpg"
+                    ImagePath = "/Images/juri.jpg",
+                    Sessions = new List<Session>
+                    {
+                        new Session { DateTime = new DateTime(2026, 12, 1, 11, 30, 0), Hall = "Зал №4", HallRating = 8.9, Price = 300 },
+                        new Session { DateTime = new DateTime(2026, 12, 2, 16, 30, 0), Hall = "Зал №1", HallRating = 9.2, Price = 400 },
+                        new Session { DateTime = new DateTime(2026, 12, 3, 19, 30, 0), Hall = "Зал №3", HallRating = 8.5, Price = 350 }
+                    }
                 },
                 new Movie
                 {
@@ -62,7 +87,13 @@ namespace Cinema.Pages
                     AgeRating = "16+",
                     Genre = "Роман",
                     Description = "Судьба сводит любовную пару в необычном месте, но теперь им предстоит пройти через все трудности",
-                    ImagePath = "/Images/love.jpg"
+                    ImagePath = "/Images/love.jpg",
+                    Sessions = new List<Session>
+                    {
+                        new Session { DateTime = new DateTime(2026, 12, 1, 13, 00, 0), Hall = "Зал №2", HallRating = 9.7, Price = 500 },
+                        new Session { DateTime = new DateTime(2026, 12, 2, 18, 00, 0), Hall = "Зал №4", HallRating = 8.9, Price = 450 },
+                        new Session { DateTime = new DateTime(2026, 12, 3, 20, 30, 0), Hall = "Зал №1", HallRating = 9.2, Price = 550 }
+                    }
                 },
                 new Movie
                 {
@@ -71,7 +102,13 @@ namespace Cinema.Pages
                     AgeRating = "16+",
                     Genre = "Роман",
                     Description = "У обычных людей жизнь как правило складывается как у всех, но у нашего героя она полна различных приключений, которые магическим образом связаны с числом 64",
-                    ImagePath = "/Images/roma.jpg"
+                    ImagePath = "/Images/roma.jpg",
+                    Sessions = new List<Session>
+                    {
+                        new Session { DateTime = new DateTime(2026, 12, 1, 17, 00, 0), Hall = "Зал №3", HallRating = 8.5, Price = 400 },
+                        new Session { DateTime = new DateTime(2026, 12, 2, 14, 00, 0), Hall = "Зал №2", HallRating = 9.7, Price = 450 },
+                        new Session { DateTime = new DateTime(2026, 12, 3, 18, 30, 0), Hall = "Зал №4", HallRating = 8.9, Price = 400 }
+                    }
                 },
                 new Movie
                 {
@@ -80,7 +117,13 @@ namespace Cinema.Pages
                     AgeRating = "0+",
                     Genre = "Путешествия",
                     Description = "Один бурятский мальчик жил самой обычной жизнь... Но его жизнь резко изменилась после того, как его нашел его троюродный дедушка финансист из Америки",
-                    ImagePath = "/Images/baljid.jpg"
+                    ImagePath = "/Images/baljid.jpg",
+                    Sessions = new List<Session>
+                    {
+                        new Session { DateTime = new DateTime(2026, 12, 1, 10, 00, 0), Hall = "Зал №1", HallRating = 9.2, Price = 300 },
+                        new Session { DateTime = new DateTime(2026, 12, 2, 12, 30, 0), Hall = "Зал №3", HallRating = 8.5, Price = 350 },
+                        new Session { DateTime = new DateTime(2026, 12, 3, 16, 00, 0), Hall = "Зал №2", HallRating = 9.7, Price = 400 }
+                    }
                 },
                 new Movie
                 {
@@ -89,7 +132,13 @@ namespace Cinema.Pages
                     AgeRating = "0+",
                     Genre = "Комедия",
                     Description = "Все мы иногда оказываемся не в то время не в том месте, но то что сделал главный героем с его жертвой это уже слишком...",
-                    ImagePath = "/Images/bo_sin.jpg"
+                    ImagePath = "/Images/bo_sin.jpg",
+                    Sessions = new List<Session>
+                    {
+                        new Session { DateTime = new DateTime(2026, 12, 1, 19, 30, 0), Hall = "Зал №4", HallRating = 8.9, Price = 450 },
+                        new Session { DateTime = new DateTime(2026, 12, 2, 21, 00, 0), Hall = "Зал №1", HallRating = 9.2, Price = 500 },
+                        new Session { DateTime = new DateTime(2026, 12, 3, 14, 30, 0), Hall = "Зал №3", HallRating = 8.5, Price = 400 }
+                    }
                 }
             };
 
