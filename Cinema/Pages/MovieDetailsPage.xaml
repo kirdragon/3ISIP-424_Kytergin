@@ -63,7 +63,8 @@
                             <Border Background="White"
                                 Padding="12"
                                 Margin="0,5"
-                                CornerRadius="8">
+                                CornerRadius="8"
+                                MouseLeftButtonUp="SessionCard_Click">
                                 <StackPanel>
                                     <TextBlock Text="{Binding DateTime}"
                                        FontSize="16"

@@ -1,6 +1,7 @@
 ﻿using Cinema.Models;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace Cinema.Pages
 {
@@ -14,6 +15,12 @@ namespace Cinema.Pages
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.GoBack();
+        }
+        private void SessionCard_Click(object sender, MouseButtonEventArgs e)
+        {
+            Session selectedSession = (Session)((FrameworkElement)sender).DataContext;
+
+            NavigationService.Navigate(new SessionPage(selectedSession));
         }
     }
 }
