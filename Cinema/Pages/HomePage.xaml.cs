@@ -1,9 +1,10 @@
-﻿
-using Cinema.Models;
+﻿using Cinema.Models;
 using System.Collections.Generic;
-using System.Windows.Controls;
 using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Input;
 
 namespace Cinema.Pages
 {
@@ -128,6 +129,13 @@ namespace Cinema.Pages
 
                 return movie.Name.ToLower().Contains(searchText);
             };
+        }
+
+        private void MovieCard_Click(object sender, MouseButtonEventArgs e)
+        {
+            Movie selectedMovie = (Movie)((FrameworkElement)sender).DataContext;
+
+            NavigationService.Navigate(new MovieDetailsPage(selectedMovie));
         }
 
     }

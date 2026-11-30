@@ -53,7 +53,8 @@
                                 Margin="10"
                                 Padding="10"
                                 Background="White"
-                                CornerRadius="10">
+                                CornerRadius="10"
+                                MouseLeftButtonUp="MovieCard_Click">
 
                             <StackPanel>
 
