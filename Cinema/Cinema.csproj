@@ -105,5 +105,26 @@
   <ItemGroup>
     <Resource Include="Images\faggot.jpg" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\green_elephant.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\dvijyha.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\juri.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\love.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\baljid.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\roma.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\bo_sin.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
