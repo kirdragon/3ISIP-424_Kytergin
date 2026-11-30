@@ -1,15 +1,22 @@
-﻿using Cinema.Models;
+﻿
+using Cinema.Models;
 using System.Collections.Generic;
 using System.Windows.Controls;
+using System.ComponentModel;
+using System.Windows.Data;
 
 namespace Cinema.Pages
 {
     public partial class HomePage : Page
     {
+        private List<Movie> movies = new List<Movie>();
+        private ICollectionView moviesView;
+
         public HomePage()
         {
             InitializeComponent();
-            List<Movie> movies = new List<Movie>
+
+            movies = new List<Movie>
             {
                 new Movie
                 {
@@ -83,9 +90,45 @@ namespace Cinema.Pages
                     Description = "Все мы иногда оказываемся не в то время не в том месте, но то что сделал главный героем с его жертвой это уже слишком...",
                     ImagePath = "/Images/bo_sin.jpg"
                 }
-             };
-             
-            MoviesList.ItemsSource = movies;
+            };
+
+            moviesView = CollectionViewSource.GetDefaultView(movies);
+            MoviesList.ItemsSource = moviesView;
         }
+
+        private void SortBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (SortBox.SelectedItem == null)
+                return;
+
+            moviesView.SortDescriptions.Clear();
+
+            string sortOption = ((ComboBoxItem)SortBox.SelectedItem).Content.ToString();
+
+            if (sortOption == "По названию")
+            {
+                moviesView.SortDescriptions.Add(
+                    new SortDescription("Name", ListSortDirection.Ascending));
+            }
+            else if (sortOption == "По рейтингу")
+            {
+                moviesView.SortDescriptions.Add(
+                    new SortDescription("Rating", ListSortDirection.Descending));
+            }
+        }
+
+
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            string searchText = SearchBox.Text.ToLower();
+
+            moviesView.Filter = item =>
+            {
+                Movie movie = (Movie)item;
+
+                return movie.Name.ToLower().Contains(searchText);
+            };
+        }
+
     }
 }
