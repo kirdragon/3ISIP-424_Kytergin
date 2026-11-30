@@ -1,5 +1,6 @@
-﻿using System.Windows.Controls;
-using Cinema.Models;
+﻿using Cinema.Models;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace Cinema.Pages
 {
@@ -9,6 +10,10 @@ namespace Cinema.Pages
         {
             InitializeComponent();
             DataContext = movie;
+        }
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.GoBack();
         }
     }
 }

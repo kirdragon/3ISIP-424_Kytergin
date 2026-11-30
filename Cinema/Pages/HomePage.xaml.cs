@@ -137,6 +137,5 @@ namespace Cinema.Pages
 
             NavigationService.Navigate(new MovieDetailsPage(selectedMovie));
         }
-
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Navigation;
 
 namespace Cinema
 {
@@ -14,5 +15,6 @@ namespace Cinema
         {
             MainFrame.Navigate(new Cinema.Pages.HomePage());
         }
+
     }
 }

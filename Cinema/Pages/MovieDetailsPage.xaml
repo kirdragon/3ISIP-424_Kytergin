@@ -9,6 +9,13 @@
       Title="MovieDetailsPage">
 
     <Grid Background="#F2F4F7">
+        <Button Content="Назад"
+        Width="100"
+        Height="35"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top"
+        Margin="15"
+        Click="BackButton_Click"/>
         <Grid Margin="30">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="280"/>
