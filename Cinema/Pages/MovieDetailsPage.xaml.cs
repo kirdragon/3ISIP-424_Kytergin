@@ -20,7 +20,9 @@ namespace Cinema.Pages
         {
             Session selectedSession = (Session)((FrameworkElement)sender).DataContext;
 
-            NavigationService.Navigate(new SessionPage(selectedSession));
+            Movie selectedMovie = (Movie)DataContext;
+
+            NavigationService.Navigate(new SessionPage(selectedSession, selectedMovie.Name));
         }
     }
 }

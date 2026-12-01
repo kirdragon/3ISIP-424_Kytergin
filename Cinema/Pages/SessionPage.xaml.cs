@@ -7,11 +7,13 @@ namespace Cinema.Pages
 {
     public partial class SessionPage : Page
     {
-        public SessionPage(Session session)
+        private string movieName;
+        public SessionPage(Session session, string movieName)
         {
             InitializeComponent();
 
             DataContext = session;
+            this.movieName = movieName;
         }
         private void BackButton_Click(object sender, System.Windows.RoutedEventArgs e)
         {
@@ -50,7 +52,26 @@ namespace Cinema.Pages
                 return;
             }
 
-            MessageBox.Show("Место выбрано! Можно оформлять билет.");
+            Ticket ticket = new Ticket
+            {
+                MovieName = movieName,
+                SessionDateTime = session.DateTime,
+                Hall = session.Hall,
+                Row = selectedSeat.Row,
+                SeatNumber = selectedSeat.Number,
+                Price = session.Price
+            };
+
+            MessageBox.Show(
+                $"Билет оформлен!\n\n" +
+                $"Фильм: {ticket.MovieName}\n" +
+                $"Дата: {ticket.SessionDateTime:dd.MM.yyyy HH:mm}\n" +
+                $"Зал: {ticket.Hall}\n" +
+                $"Ряд: {ticket.Row}\n" +
+                $"Место: {ticket.SeatNumber}\n" +
+                $"Цена: {ticket.Price} ₽");
+            selectedSeat.IsOccupied = true;
+            selectedSeat.IsSelected = false;
         }
     }
 }
