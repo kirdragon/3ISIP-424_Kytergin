@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using Cinema.Models;
+using System.Windows;
 using System.Windows.Navigation;
 
 namespace Cinema
@@ -22,6 +23,30 @@ namespace Cinema
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new Cinema.Pages.LoginPage());
+        }
+        public void UpdateAuthButtons()
+        {
+            if (CurrentUser.User != null)
+            {
+                LoginButton.Visibility = Visibility.Collapsed;
+                LogoutButton.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                LoginButton.Visibility = Visibility.Visible;
+                LogoutButton.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            CurrentUser.User = null;
+
+            UpdateAuthButtons();
+
+            MessageBox.Show("Вы вышли из аккаунта!");
+
+            MainFrame.Navigate(new Cinema.Pages.HomePage());
         }
     }
 }

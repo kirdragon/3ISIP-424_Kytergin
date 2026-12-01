@@ -15,6 +15,12 @@ namespace Cinema.Pages
 
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
+            if (CurrentUser.User != null)
+            {
+                MessageBox.Show("Вы уже вошли в аккаунт!");
+                return;
+            }
+
             string email = EmailTextBox.Text.Trim();
             string password = PasswordBox.Password;
 
@@ -32,6 +38,10 @@ namespace Cinema.Pages
                 MessageBox.Show("Неверный email или пароль!");
                 return;
             }
+
+            CurrentUser.User = user;
+
+            ((MainWindow)Application.Current.MainWindow).UpdateAuthButtons();
 
             MessageBox.Show("Добро пожаловать, " + user.Name + "!");
         }
