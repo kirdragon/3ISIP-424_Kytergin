@@ -62,16 +62,7 @@ namespace Cinema.Pages
                 Price = session.Price
             };
 
-            MessageBox.Show(
-                $"Билет оформлен!\n\n" +
-                $"Фильм: {ticket.MovieName}\n" +
-                $"Дата: {ticket.SessionDateTime:dd.MM.yyyy HH:mm}\n" +
-                $"Зал: {ticket.Hall}\n" +
-                $"Ряд: {ticket.Row}\n" +
-                $"Место: {ticket.SeatNumber}\n" +
-                $"Цена: {ticket.Price} ₽");
-            selectedSeat.IsOccupied = true;
-            selectedSeat.IsSelected = false;
+            NavigationService.Navigate(new TicketPage(ticket, selectedSeat));
         }
     }
 }
