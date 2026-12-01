@@ -19,5 +19,9 @@ namespace Cinema
         {
             MainFrame.Navigate(new Cinema.Pages.RegisterPage());
         }
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new Cinema.Pages.LoginPage());
+        }
     }
 }

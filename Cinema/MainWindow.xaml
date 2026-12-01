@@ -25,7 +25,8 @@
                     Click="HomeButton_Click"/>
             <Button Content="Войти"
                     Width="100"
-                    Margin="5"/>
+                    Margin="5"
+                    Click="LoginButton_Click"/>
             <Button Content="Регистрация"
                     Width="100"
                     Margin="5"
