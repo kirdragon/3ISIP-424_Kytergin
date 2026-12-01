@@ -29,5 +29,28 @@ namespace Cinema.Pages
 
             selectedSeat.IsSelected = !selectedSeat.IsSelected;
         }
+        private void BuyTicket_Click(object sender, RoutedEventArgs e)
+        {
+            Session session = (Session)DataContext;
+
+            Seat selectedSeat = null;
+
+            foreach (Seat seat in session.Seats)
+            {
+                if (seat.IsSelected)
+                {
+                    selectedSeat = seat;
+                    break;
+                }
+            }
+
+            if (selectedSeat == null)
+            {
+                MessageBox.Show("Сначала выберите место!");
+                return;
+            }
+
+            MessageBox.Show("Место выбрано! Можно оформлять билет.");
+        }
     }
 }

@@ -85,13 +85,20 @@
                             </Border.Style>
 
                             <TextBlock Text="{Binding Number}"
-               HorizontalAlignment="Center"
-               FontWeight="Bold"/>
+                               HorizontalAlignment="Center"
+                               FontWeight="Bold"/>
 
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+            <Button Content="Оформить билет"
+                Width="200"
+                Height="45"
+                FontSize="16"
+                Margin="0,25,0,10"
+                HorizontalAlignment="Center"
+                Click="BuyTicket_Click"/>
 
         </StackPanel>
     </Grid>

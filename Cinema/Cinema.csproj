@@ -84,6 +84,7 @@
     <Compile Include="Models\Movie.cs" />
     <Compile Include="Models\Seat.cs" />
     <Compile Include="Models\Session.cs" />
+    <Compile Include="Models\Ticket.cs" />
     <Compile Include="Pages\HomePage.xaml.cs">
       <DependentUpon>HomePage.xaml</DependentUpon>
     </Compile>
