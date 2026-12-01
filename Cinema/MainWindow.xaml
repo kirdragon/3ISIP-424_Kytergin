@@ -28,7 +28,8 @@
                     Margin="5"/>
             <Button Content="Регистрация"
                     Width="100"
-                    Margin="5"/>
+                    Margin="5"
+                    Click="RegisterButton_Click"/>
         </StackPanel>
         <Frame Grid.Row="1"
                 x:Name="MainFrame"
