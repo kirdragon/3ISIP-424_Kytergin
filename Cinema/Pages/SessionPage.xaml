@@ -39,6 +39,59 @@
             <TextBlock Text="{Binding Price, StringFormat='Цена билета: {0} ₽'}"
                        FontSize="18"
                        Margin="0,5"/>
+            <TextBlock Text="Выберите место"
+           FontSize="22"
+           FontWeight="Bold"
+           Margin="0,30,0,15"/>
+
+            <TextBlock Text="ЭКРАН"
+           FontSize="16"
+           FontWeight="Bold"
+           TextAlignment="Center"
+           Background="#D6D6D6"
+           Padding="10"
+           Margin="0,0,0,20"/>
+
+            <ItemsControl ItemsSource="{Binding Seats}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="10"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="4"
+                            Padding="10"
+                            CornerRadius="5"
+                            MouseLeftButtonUp="Seat_Click">
+
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="LightGreen"/>
+
+                                    <Style.Triggers>
+
+                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                            <Setter Property="Background" Value="Yellow"/>
+                                        </DataTrigger>
+
+                                        <DataTrigger Binding="{Binding IsOccupied}" Value="True">
+                                            <Setter Property="Background" Value="Red"/>
+                                        </DataTrigger>
+
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+
+                            <TextBlock Text="{Binding Number}"
+               HorizontalAlignment="Center"
+               FontWeight="Bold"/>
+
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
         </StackPanel>
     </Grid>

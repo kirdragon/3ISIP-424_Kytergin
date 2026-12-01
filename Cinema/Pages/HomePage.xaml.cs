@@ -140,10 +140,32 @@ namespace Cinema.Pages
                         new Session { DateTime = new DateTime(2026, 12, 3, 14, 30, 0), Hall = "Зал №3", HallRating = 8.5, Price = 400 }
                     }
                 }
+
             };
 
             moviesView = CollectionViewSource.GetDefaultView(movies);
             MoviesList.ItemsSource = moviesView;
+
+            foreach (Movie movie in movies)
+            {
+                foreach (Session session in movie.Sessions)
+                {
+                    session.Seats = new List<Seat>();
+
+                    for (int row = 1; row <= 5; row++)
+                    {
+                        for (int number = 1; number <= 10; number++)
+                        {
+                            session.Seats.Add(new Seat
+                            {
+                                Row = row,
+                                Number = number,
+                                IsOccupied = false
+                            });
+                        }
+                    }
+                }
+            }
         }
 
         private void SortBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

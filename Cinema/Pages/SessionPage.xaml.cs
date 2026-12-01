@@ -1,5 +1,7 @@
 ﻿using Cinema.Models;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace Cinema.Pages
 {
@@ -17,6 +19,15 @@ namespace Cinema.Pages
             {
                 NavigationService.GoBack();
             }
+        }
+        private void Seat_Click(object sender, MouseButtonEventArgs e)
+        {
+            Seat selectedSeat = (Seat)((FrameworkElement)sender).DataContext;
+
+            if (selectedSeat.IsOccupied)
+                return;
+
+            selectedSeat.IsSelected = !selectedSeat.IsSelected;
         }
     }
 }

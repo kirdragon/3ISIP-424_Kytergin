@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Cinema.Models
 {
@@ -8,5 +9,7 @@ namespace Cinema.Models
         public string Hall { get; set; }
         public double HallRating { get; set; }
         public decimal Price { get; set; }
+
+        public List<Seat> Seats { get; set; }
     }
 }
