@@ -38,6 +38,12 @@
                     Width="100"
                     Margin="5"
                     Click="RegisterButton_Click"/>
+            <Button x:Name="ProfileButton"
+                    Content="Личный кабинет"
+                    Width="130"
+                    Margin="5"
+                    Click="ProfileButton_Click"
+                    Visibility="Collapsed"/>
         </StackPanel>
         <Frame Grid.Row="1"
                 x:Name="MainFrame"

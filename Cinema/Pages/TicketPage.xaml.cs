@@ -20,6 +20,7 @@ namespace Cinema.Pages
         {
             selectedSeat.IsOccupied = true;
             selectedSeat.IsSelected = false;
+            CurrentUser.User.Tickets.Add((Ticket)DataContext);
 
             MessageBox.Show("Покупка успешно оформлена!");
 

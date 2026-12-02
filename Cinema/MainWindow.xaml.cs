@@ -30,11 +30,13 @@ namespace Cinema
             {
                 LoginButton.Visibility = Visibility.Collapsed;
                 LogoutButton.Visibility = Visibility.Visible;
+                ProfileButton.Visibility = Visibility.Visible;
             }
             else
             {
                 LoginButton.Visibility = Visibility.Visible;
                 LogoutButton.Visibility = Visibility.Collapsed;
+                ProfileButton.Visibility = Visibility.Collapsed;
             }
         }
 
@@ -47,6 +49,10 @@ namespace Cinema
             MessageBox.Show("Вы вышли из аккаунта!");
 
             MainFrame.Navigate(new Cinema.Pages.HomePage());
+        }
+        private void ProfileButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new Cinema.Pages.ProfilePage());
         }
     }
 }
