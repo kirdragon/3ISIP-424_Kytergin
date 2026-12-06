@@ -1,14 +1,146 @@
 ﻿<Page x:Class="practica11.Pages.BuildPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:practica11.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="BuildPage">
+      Title="Сборка"
+      Background="{StaticResource AppBg}"
+      Loaded="Page_Loaded">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="420"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="380" MinWidth="300"/>
+        </Grid.ColumnDefinitions>
 
-    <Grid>
-        
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+                <TextBlock Text="Сборка" Style="{StaticResource SectionTitle}"/>
+
+                <ListView x:Name="BuildList" Grid.Row="1" Margin="0,16,0,0">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel>
+                                    <TextBlock Text="{Binding TypeName}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource Accent}"/>
+                                    <TextBlock Text="{Binding Name}"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               TextWrapping="Wrap"
+                                               Margin="0,2,0,0"/>
+                                    <TextBlock Text="{Binding Manufacturer}"
+                                               Foreground="{StaticResource MutedText}"
+                                               FontSize="13"
+                                               Margin="0,2,0,0"/>
+                                    <TextBlock Text="{Binding Specs}"
+                                               Foreground="{StaticResource MutedText}"
+                                               TextWrapping="Wrap"
+                                               FontSize="13"
+                                               Margin="0,6,8,0"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding Price, StringFormat={}{0:N0} ₽}"
+                                               FontSize="16"
+                                               FontWeight="Bold"
+                                               HorizontalAlignment="Right"/>
+                                    <Button Content="Удалить"
+                                            Style="{StaticResource DangerButton}"
+                                            Tag="{Binding Part}"
+                                            Click="Remove_Click"
+                                            Padding="10,5"
+                                            FontSize="13"
+                                            Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <TextBlock x:Name="EmptyText"
+                       Grid.Row="1"
+                       Text="Сборка пока пуста. Перейдите в раздел «Комплектующие» и добавьте детали."
+                       Foreground="{StaticResource MutedText}"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Top"
+                       Margin="0,20,0,0"
+                       Visibility="Collapsed"/>
+        </Grid>
+
+        <GridSplitter Grid.Column="1"
+                      Width="10"
+                      HorizontalAlignment="Stretch"
+                      Background="Transparent"
+                      ResizeDirection="Columns"
+                      ResizeBehavior="PreviousAndNext"/>
+
+        <Border Grid.Column="2" Style="{StaticResource Card}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Итого" Foreground="{StaticResource MutedText}" FontSize="14"/>
+                    <TextBlock x:Name="TotalText"
+                               Text="0 ₽"
+                               FontSize="30"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource DarkText}"
+                               Margin="0,2,0,16"/>
+
+                    <TextBlock Text="Проверка совместимости"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource DarkText}"/>
+                    <ItemsControl x:Name="WarningsList" Margin="0,6,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}"
+                                           Foreground="{StaticResource Danger}"
+                                           TextWrapping="Wrap"
+                                           FontSize="13"
+                                           Margin="0,0,0,6"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="CompatOkText"
+                               Text="Все комплектующие совместимы."
+                               Foreground="{StaticResource Success}"
+                               TextWrapping="Wrap"
+                               FontSize="13"
+                               Visibility="Collapsed"/>
+
+                    <Border Height="1" Background="{StaticResource Border}" Margin="0,16,0,16"/>
+
+                    <TextBlock Text="Название сборки" Foreground="{StaticResource MutedText}" FontSize="13"/>
+                    <TextBox x:Name="NameBox" Margin="0,4,0,12"/>
+
+                    <TextBlock Text="Автор" Foreground="{StaticResource MutedText}" FontSize="13"/>
+                    <TextBox x:Name="AuthorBox" Margin="0,4,0,16"/>
+
+                    <Button x:Name="SaveButton"
+                            Content="Сохранить сборку"
+                            Click="Save_Click"/>
+                    <Button Content="Очистить"
+                            Style="{StaticResource SecondaryButton}"
+                            Click="Clear_Click"
+                            Margin="0,8,0,0"/>
+
+                    <TextBlock x:Name="SaveStatus"
+                               Foreground="{StaticResource MutedText}"
+                               TextWrapping="Wrap"
+                               FontSize="13"
+                               Margin="0,10,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
     </Grid>
 </Page>

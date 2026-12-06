@@ -1,14 +1,139 @@
 ﻿<Page x:Class="practica11.Pages.SavedBuildsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:practica11.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="SavedBuildsPage">
+      Title="Сохранённые сборки"
+      Background="{StaticResource AppBg}"
+      Loaded="Page_Loaded">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="340" MinWidth="260"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="*" MinWidth="360"/>
+        </Grid.ColumnDefinitions>
 
-    <Grid>
-        
+        <Grid Grid.Column="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="13*"/>
+                <ColumnDefinition Width="4*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="14.587"/>
+                <RowDefinition Height="1.565"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Сохранённые сборки" Style="{StaticResource SectionTitle}" TextWrapping="Wrap" Grid.ColumnSpan="2" Margin="0,0,0,59" Grid.RowSpan="3"/>
+
+            <ListBox x:Name="BuildsList"
+                     Grid.Row="3"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     SelectionChanged="BuildsList_SelectionChanged" Grid.ColumnSpan="2">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Author}"
+                                           Foreground="{StaticResource MutedText}"
+                                           FontSize="13"
+                                           Margin="0,4,0,0"/>
+                                <TextBlock Text="{Binding Summary}"
+                                           Foreground="{StaticResource Accent}"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <Border Grid.Column="2" Style="{StaticResource Card}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel>
+                    <TextBlock x:Name="DetailTitle"
+                               Text="Выберите сборку"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               TextWrapping="Wrap"/>
+                    <TextBlock x:Name="DetailAuthor"
+                               Foreground="{StaticResource MutedText}"
+                               FontSize="13"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <ListView x:Name="PartsList" Grid.Row="1" Margin="0,16,0,0">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Margin="0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding TypeName}"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource Accent}"/>
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontSize="15"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding Manufacturer}"
+                                                   Foreground="{StaticResource MutedText}"
+                                                   FontSize="12"/>
+                                        <TextBlock Text="{Binding Specs}"
+                                                   Foreground="{StaticResource MutedText}"
+                                                   TextWrapping="Wrap"
+                                                   FontSize="12"
+                                                   Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Price, StringFormat={}{0:N0} ₽}"
+                                               FontSize="15"
+                                               FontWeight="Bold"
+                                               HorizontalAlignment="Right"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <TextBlock x:Name="NoBuildsText"
+                           Grid.Row="1"
+                           Text="Сохранённых сборок пока нет."
+                           Foreground="{StaticResource MutedText}"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Top"
+                           Margin="0,16,0,0"
+                           Visibility="Collapsed"/>
+
+                <Border Grid.Row="2" BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,12,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="Итого: " Foreground="{StaticResource MutedText}" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="DetailTotal"
+                                   Text="0 ₽"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource DarkText}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
     </Grid>
 </Page>

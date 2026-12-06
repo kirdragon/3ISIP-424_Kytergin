@@ -148,6 +148,7 @@
     <Compile Include="Services\BuildService.cs" />
     <Compile Include="Services\CompatibilityService.cs" />
     <Compile Include="Services\ComponentService.cs" />
+    <Compile Include="Models\ViewModels.cs" />
     <Compile Include="socketprocessorcooler_.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>

@@ -1,12 +1,58 @@
 ﻿<Window x:Class="practica11.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:practica11"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Собери сам"
+        Height="820"
+        Width="1280"
+        MinHeight="620"
+        MinWidth="960"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource AppBg}">
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="#111827" Padding="24,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Собери сам"
+                           Foreground="White"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+
+                <WrapPanel Grid.Column="1"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center">
+                    <Button Content="Главная"
+                            Style="{StaticResource NavButton}"
+                            Tag="home"
+                            Click="Nav_Click"/>
+                    <Button Content="Комплектующие"
+                            Style="{StaticResource NavButton}"
+                            Tag="components"
+                            Click="Nav_Click"/>
+                    <Button Content="Сборка"
+                            Style="{StaticResource NavButton}"
+                            Tag="build"
+                            Click="Nav_Click"/>
+                    <Button Content="Сохранённые сборки"
+                            Style="{StaticResource NavButton}"
+                            Tag="saved"
+                            Click="Nav_Click"/>
+                </WrapPanel>
+            </Grid>
+        </Border>
+
+        <Frame x:Name="MainFrame"
+               Grid.Row="1"
+               NavigationUIVisibility="Hidden"
+               Background="{StaticResource AppBg}"/>
     </Grid>
 </Window>
