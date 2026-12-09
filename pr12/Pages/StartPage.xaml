@@ -1,0 +1,31 @@
+<Page x:Class="pr12.Pages.StartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Начало игры">
+    <Grid Background="#F0F0F0">
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Width="420">
+            <TextBlock Text="РОГАЛИК"
+                       FontSize="44"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="Случайные комнаты, враги, сундуки и боссы."
+                       FontSize="15"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       Margin="0,10,0,0"/>
+            <Button Content="Начать игру"
+                    Width="200"
+                    Height="40"
+                    Margin="0,25,0,0"
+                    Click="Start_Click"/>
+            <TextBlock Text="В бою доступны атака и защита. Защита даёт шанс уклониться."
+                       FontSize="12"
+                       Foreground="Gray"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       Margin="0,25,0,0"/>
+        </StackPanel>
+    </Grid>
+</Page>

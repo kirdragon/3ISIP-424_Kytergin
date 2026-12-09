@@ -1,0 +1,11 @@
+<Window x:Class="pr12.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Рогалик"
+        Height="720"
+        Width="1000"
+        MinHeight="600"
+        MinWidth="850"
+        WindowStartupLocation="CenterScreen">
+    <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" />
+</Window>
